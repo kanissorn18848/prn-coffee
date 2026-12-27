@@ -119,3 +119,33 @@
   border-top: 1px solid #ffffff55;
   padding-top: 5px;
 }
+
+.hidden {
+  display: none !important;
+}
+
+.bean-notes {
+  margin-top: 6px;
+  font-size: 0.85em;
+  color: #5a4636;
+  background: #fdfaf6;
+  border-left: 3px solid #6f4e37;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.radio-group label.disabled-option {
+  color: #999;
+  cursor: not-allowed;
+}
+
+.stock-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.stock-sold-out {
+  color: #c62828;
+}
