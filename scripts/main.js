@@ -22,6 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
     .getElementById("menu-item")
     .addEventListener("change", updateSummary);
   document
+    .getElementById("bean-select")
+    .addEventListener("change", updateSummary);
+  document
     .getElementById("sweetness")
     .addEventListener("change", updateSummary);
   document.getElementById("notes").addEventListener("input", updateSummary);
@@ -30,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document
     .querySelectorAll(
-      'input[name="temp"], input[name="extra"], input[name="oat"], input[name="container"]',
+      'input[name="coffeeType"], input[name="temp"], input[name="extra"], input[name="oat"], input[name="container"]',
     )
     .forEach((el) => el.addEventListener("change", updateSummary));
 });

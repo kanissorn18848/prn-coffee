@@ -99,19 +99,57 @@
       <div class="input-group">
         <label>Select Drink</label>
         <select id="menu-item">
-          <option value="Signature Latte" data-price="30">
+          <option value="Signature Latte" data-price="30" data-category="coffee">
             Signature Latte
           </option>
-          <option value="Dark & Bold" data-price="35">Dark & Bold</option>
-          <option value="Thai-Style" data-price="35">Thai-Style</option>
-          <option value="Morning Black" data-price="20">Morning Black</option>
-          <option value="The Dopamine Loop" data-price="35">
+          <option value="Dark & Bold" data-price="35" data-category="coffee">
+            Dark & Bold
+          </option>
+          <option value="Thai-Style" data-price="35" data-category="coffee">
+            Thai-Style
+          </option>
+          <option value="Morning Black" data-price="20" data-category="coffee">
+            Morning Black
+          </option>
+          <option
+            value="The Dopamine Loop"
+            data-price="35"
+            data-category="coffee"
+          >
             The Dopamine Loop
           </option>
-          <option value="Zen-tea" data-price="30">Zen-tea</option>
-          <option value="Fresh Milk" data-price="20">Fresh Milk</option>
-          <option value="Honey Milk" data-price="25">Honey Milk</option>
+          <option value="Zen-tea" data-price="30" data-category="non-coffee">
+            Zen-tea
+          </option>
+          <option value="Fresh Milk" data-price="20" data-category="non-coffee">
+            Fresh Milk
+          </option>
+          <option value="Honey Milk" data-price="25" data-category="non-coffee">
+            Honey Milk
+          </option>
         </select>
+      </div>
+
+      <div class="input-group" id="coffee-type-group">
+        <label>Coffee Base</label>
+        <div class="radio-group">
+          <label id="instant-label">
+            <input type="radio" name="coffeeType" value="Instant" checked />
+            Instant
+          </label>
+          <label id="specialty-label">
+            <input type="radio" name="coffeeType" value="Specialty" />
+            Specialty
+          </label>
+        </div>
+      </div>
+
+      <div class="input-group hidden" id="bean-group">
+        <label for="bean-select">Select Specialty Bean</label>
+        <select id="bean-select">
+          <option value="" data-price="0">Loading beans...</option>
+        </select>
+        <div id="bean-notes" class="bean-notes hidden"></div>
       </div>
 
       <div class="input-group">
@@ -137,7 +175,7 @@
         </div>
       </div>
 
-      <div class="input-group">
+      <div class="input-group" id="extra-shot-group">
         <label>Extra Shot?</label>
         <div class="radio-group">
           <label
@@ -196,13 +234,16 @@
         <div class="summary-item">
           <span>Drink:</span> <span id="sum-drink">-</span>
         </div>
+        <div class="summary-item" id="sum-coffee-row">
+          <span>Coffee:</span> <span id="sum-coffee">-</span>
+        </div>
         <div class="summary-item">
           <span>Options:</span> <span id="sum-options">-</span>
         </div>
         <div class="summary-item">
           <span>Container:</span> <span id="sum-container">-</span>
         </div>
-        <div class="summary-item">
+        <div class="summary-item" id="sum-extra-row">
           <span>Extra Shot:</span> <span id="sum-extra">-</span>
         </div>
         <div class="summary-item">
