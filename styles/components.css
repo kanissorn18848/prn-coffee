@@ -149,3 +149,152 @@
 .stock-sold-out {
   color: #c62828;
 }
+
+.explanation:last-child {
+  margin-bottom: 0;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-section-title {
+  font-size: 0.78em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5b628a;
+  margin-top: 8px;
+  margin-bottom: 2px;
+}
+
+.menu-section-title:first-child {
+  margin-top: 0;
+}
+
+.drink-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 0;
+  border: 1.5px solid #e3e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+  font-weight: 400;
+}
+
+.drink-card:hover {
+  border-color: #9ecae1;
+  background: #f9fcff;
+}
+
+.drink-card:has(input:checked) {
+  border-color: #08519c;
+  background: #eef6fc;
+  box-shadow: 0 2px 8px rgba(8, 81, 156, 0.1);
+}
+
+.drink-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drink-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #fdfaf6;
+  border: 1px solid #f0e6d8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.drink-card:has(input:checked) .drink-icon {
+  background: #ffffff;
+  border-color: #c6dbef;
+}
+
+.drink-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.drink-title {
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #21224a;
+  line-height: 1.25;
+}
+
+.drink-subtitle {
+  font-weight: 400;
+  font-style: italic;
+  color: #5b628a;
+  font-size: 0.9em;
+}
+
+.drink-desc {
+  font-size: 0.8em;
+  color: #555;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.drink-price {
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #08519c;
+  margin-top: 4px;
+}
+
+.drink-radio {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.drink-card:has(input:checked) .drink-radio {
+  border-color: #08519c;
+  background: #08519c;
+}
+
+.drink-card:has(input:checked) .drink-radio::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.menu-empty {
+  text-align: center;
+  padding: 16px;
+  color: #c62828;
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  font-size: 0.9em;
+  font-weight: 600;
+}
