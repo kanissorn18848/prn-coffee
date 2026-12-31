@@ -2,10 +2,16 @@ function sanitizeForSheets(value) {
   return value.trim().replace(/^[=+\-@\t\r]/, "'$&");
 }
 
-function syncSubmitButtonState(isSpecialty, hasBean) {
+function syncSubmitButtonState(isSpecialty, hasBean, hasDrink) {
   if (!shopState.loaded || !shopState.isShopOpen) return;
 
   const btn = document.getElementById("submit-btn");
+  if (!hasDrink) {
+    btn.disabled = true;
+    btn.innerText = "No Drinks Available";
+    return;
+  }
+
   const hasStandard = shopState.standardRemaining > 0;
   const hasSpecialty =
     shopState.beans.length > 0 && shopState.specialtyRemaining > 0;
@@ -36,11 +42,15 @@ function syncSubmitButtonState(isSpecialty, hasBean) {
 }
 
 function updateSummary() {
-  const menu = document.getElementById("menu-item");
-  const selectedDrink = menu.options[menu.selectedIndex];
-  const drinkName = menu.value;
-  const basePrice = parseInt(selectedDrink.getAttribute("data-price"), 10);
-  const isCoffee = selectedDrink.getAttribute("data-category") === "coffee";
+  const selectedDrink = document.querySelector('input[name="menuItem"]:checked');
+  const hasDrink = Boolean(selectedDrink);
+  const drinkName = hasDrink ? selectedDrink.value : "-";
+  const basePrice = hasDrink
+    ? parseInt(selectedDrink.getAttribute("data-price"), 10) || 0
+    : 0;
+  const isCoffee = hasDrink
+    ? selectedDrink.getAttribute("data-category") === "coffee"
+    : false;
 
   const coffeeTypeGroup = document.getElementById("coffee-type-group");
   const beanGroup = document.getElementById("bean-group");
@@ -97,11 +107,11 @@ function updateSummary() {
   const oat = document.querySelector('input[name="oat"]:checked').value;
   const sweetness = document.getElementById("sweetness").value;
 
-  let finalPrice = basePrice;
-  if (type === "Cold") finalPrice += 5;
-  if (isSpecialty) finalPrice += beanPrice;
-  if (!isSpecialty && extra === "Yes") finalPrice += 5;
-  if (oat === "Yes") finalPrice += 5;
+  let finalPrice = hasDrink ? basePrice : 0;
+  if (hasDrink && type === "Cold") finalPrice += 5;
+  if (hasDrink && isSpecialty) finalPrice += beanPrice;
+  if (hasDrink && !isSpecialty && extra === "Yes") finalPrice += 5;
+  if (hasDrink && oat === "Yes") finalPrice += 5;
 
   document.getElementById("sum-drink").innerText = drinkName;
 
@@ -127,9 +137,10 @@ function updateSummary() {
   document.getElementById("sum-oat").innerText = oat;
   document.getElementById("sum-total").innerText = `${finalPrice} baht`;
 
-  syncSubmitButtonState(isSpecialty, Boolean(beanName));
+  syncSubmitButtonState(isSpecialty, Boolean(beanName), hasDrink);
 
   return {
+    hasDrink,
     drinkName,
     isCoffee,
     coffeeType,
@@ -147,7 +158,11 @@ function updateSummary() {
 function clearForm() {
   document.getElementById("customer-name").value = "";
   document.getElementById("student-id").value = "";
-  document.getElementById("menu-item").selectedIndex = 0;
+
+  const firstDrink = document.querySelector('input[name="menuItem"]');
+  if (firstDrink) {
+    firstDrink.checked = true;
+  }
 
   const instantRadio = document.querySelector(
     'input[name="coffeeType"][value="Instant"]',
@@ -204,6 +219,11 @@ async function submitOrder() {
 
   if (!name) {
     alert("Please enter your name.");
+    return;
+  }
+
+  if (!summary.hasDrink) {
+    alert("Please select an available drink.");
     return;
   }
 

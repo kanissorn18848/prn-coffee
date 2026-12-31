@@ -9,6 +9,7 @@ async function apiFetch(url, options) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  renderMenuList(shopState.menu);
   checkDailyStock();
   updateSummary();
 
@@ -19,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     .getElementById("student-id")
     .addEventListener("input", updateSummary);
   document
-    .getElementById("menu-item")
+    .getElementById("menu-list")
     .addEventListener("change", updateSummary);
   document
     .getElementById("bean-select")

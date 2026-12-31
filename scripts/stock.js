@@ -1,10 +1,211 @@
+const DEFAULT_MENU = [
+  {
+    name: "Signature Latte",
+    subtitle: "",
+    emoji: "💊",
+    description: "Sweetened with condensed milk for a smooth finish.",
+    price: 30,
+    category: "coffee",
+    available: true,
+  },
+  {
+    name: "Dark & Bold",
+    subtitle: "Cortado",
+    emoji: "🖤",
+    description: "A strong, straightforward kick for early class.",
+    price: 35,
+    category: "coffee",
+    available: true,
+  },
+  {
+    name: "Thai-Style",
+    subtitle: "Es Yen",
+    emoji: "🍭",
+    description:
+      "A nostalgic, extra-creamy local favorite with a bold kick and deep sweetness.",
+    price: 35,
+    category: "coffee",
+    available: true,
+  },
+  {
+    name: "Morning Black",
+    subtitle: "Americano",
+    emoji: "☀️",
+    description:
+      "Pure caffeine for the early class. Clean, light, and effective. Now sweetened using Longan honey! 🍯",
+    price: 20,
+    category: "coffee",
+    available: true,
+  },
+  {
+    name: "The Dopamine Loop",
+    subtitle: "Mocha",
+    emoji: "🍫",
+    description: "Our signature mocha designed for long study sessions.",
+    price: 35,
+    category: "coffee",
+    available: true,
+  },
+  {
+    name: "Zen-tea",
+    subtitle: "Milk Green Tea",
+    emoji: "🍵",
+    description:
+      "Ultra-smooth milk green tea infusion. Silky, aromatic, and perfectly balanced for calm concentration.",
+    price: 30,
+    category: "non-coffee",
+    available: true,
+  },
+  {
+    name: "Fresh Milk",
+    subtitle: "",
+    emoji: "🥛",
+    description:
+      "Pure, creamy fresh milk. A perfect non-caffeine comfort choice.",
+    price: 20,
+    category: "non-coffee",
+    available: true,
+  },
+  {
+    name: "Honey Milk",
+    subtitle: "",
+    emoji: "🍯",
+    description:
+      "A soothing, floral infusion of fresh milk and premium honey. Perfect for a caffeine-free brain break.",
+    price: 25,
+    category: "non-coffee",
+    available: true,
+  },
+];
+
 const shopState = {
   isShopOpen: false,
   loaded: false,
   standardRemaining: 0,
   specialtyRemaining: 0,
   beans: [],
+  menu: DEFAULT_MENU.slice(),
 };
+
+function mergeMenuWithDefaults(rawMenu) {
+  if (!Array.isArray(rawMenu) || rawMenu.length === 0) {
+    return DEFAULT_MENU.slice();
+  }
+  const defaultsByName = new Map(DEFAULT_MENU.map((item) => [item.name, item]));
+  return rawMenu.map((item) => {
+    const fallback = defaultsByName.get(item.name) || {};
+    return {
+      name: item.name,
+      subtitle: item.subtitle !== undefined && item.subtitle !== "" ? item.subtitle : fallback.subtitle || "",
+      emoji: item.emoji || fallback.emoji || "☕",
+      description: item.description || fallback.description || "",
+      price: Number(item.price) || fallback.price || 0,
+      category: item.category || fallback.category || "coffee",
+      available: item.available !== false,
+    };
+  });
+}
+
+function buildDrinkCard(item, isChecked) {
+  const label = document.createElement("label");
+  label.className = "drink-card";
+
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = "menuItem";
+  input.value = item.name;
+  input.setAttribute("data-price", String(item.price));
+  input.setAttribute("data-category", item.category);
+  input.checked = isChecked;
+
+  const icon = document.createElement("div");
+  icon.className = "drink-icon";
+  icon.textContent = item.emoji || "☕";
+
+  const info = document.createElement("div");
+  info.className = "drink-info";
+
+  const title = document.createElement("div");
+  title.className = "drink-title";
+  title.textContent = item.name;
+  if (item.subtitle) {
+    const sub = document.createElement("span");
+    sub.className = "drink-subtitle";
+    sub.textContent = ` (${item.subtitle})`;
+    title.appendChild(sub);
+  }
+  info.appendChild(title);
+
+  if (item.description) {
+    const desc = document.createElement("div");
+    desc.className = "drink-desc";
+    desc.textContent = item.description;
+    info.appendChild(desc);
+  }
+
+  // Show the Cold price (+5฿ over base price) directly on the card
+  const coldPrice = Number(item.price) + 5;
+  const priceEl = document.createElement("div");
+  priceEl.className = "drink-price";
+  priceEl.textContent = `${coldPrice}฿`;
+  info.appendChild(priceEl);
+
+  const radioIndicator = document.createElement("span");
+  radioIndicator.className = "drink-radio";
+  radioIndicator.setAttribute("aria-hidden", "true");
+
+  label.appendChild(input);
+  label.appendChild(icon);
+  label.appendChild(info);
+  label.appendChild(radioIndicator);
+  return label;
+}
+
+function renderMenuList(menuItems) {
+  const container = document.getElementById("menu-list");
+  if (!container) return;
+
+  const prevSelected = document.querySelector('input[name="menuItem"]:checked');
+  const prevValue = prevSelected ? prevSelected.value : null;
+
+  const availableItems = (menuItems || []).filter((item) => item.available !== false);
+  container.innerHTML = "";
+
+  if (availableItems.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "menu-empty";
+    empty.textContent = "No drinks are currently available.";
+    container.appendChild(empty);
+    return;
+  }
+
+  const selectedValue = availableItems.some((i) => i.name === prevValue)
+    ? prevValue
+    : availableItems[0].name;
+
+  const coffeeItems = availableItems.filter((i) => i.category === "coffee");
+  const nonCoffeeItems = availableItems.filter((i) => i.category !== "coffee");
+
+  if (coffeeItems.length > 0) {
+    const heading = document.createElement("div");
+    heading.className = "menu-section-title";
+    heading.textContent = "Coffee";
+    container.appendChild(heading);
+    coffeeItems.forEach((item) => {
+      container.appendChild(buildDrinkCard(item, item.name === selectedValue));
+    });
+  }
+
+  if (nonCoffeeItems.length > 0) {
+    const heading = document.createElement("div");
+    heading.className = "menu-section-title";
+    heading.textContent = "Non-Coffee";
+    container.appendChild(heading);
+    nonCoffeeItems.forEach((item) => {
+      container.appendChild(buildDrinkCard(item, item.name === selectedValue));
+    });
+  }
+}
 
 async function fetchStockStatus() {
   return apiFetch(SCRIPT_URL);
@@ -165,7 +366,9 @@ async function checkDailyStock() {
         ? Math.max(0, Number(status.specialtyRemaining) || 0)
         : 0;
     shopState.beans = Array.isArray(status.beans) ? status.beans : [];
+    shopState.menu = mergeMenuWithDefaults(status.menu);
 
+    renderMenuList(shopState.menu);
     applyBusinessStatus(shopState.isShopOpen);
     renderShopHours(status.schedule, status.announcement);
 
